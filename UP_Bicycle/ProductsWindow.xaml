@@ -13,7 +13,7 @@
             <RowDefinition Height="70"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="50"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0" Background="#6A5ACD">
@@ -55,47 +55,47 @@
             </StackPanel>
         </WrapPanel>
 
-        <ListBox x:Name="ProductsListBox" Grid.Row="2" Margin="10" HorizontalContentAlignment="Stretch"
-         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-         MouseDoubleClick="ProductsListBox_MouseDoubleClick">
-
+        <ListBox x:Name="ProductsListBox" Grid.Row="2" Margin="10"
+                 HorizontalContentAlignment="Stretch"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 MouseDoubleClick="ProductsListBox_MouseDoubleClick">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Black" BorderThickness="1" Background="{Binding CardBackground}" Padding="10" Margin="0,0,0,5">
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="140"/>
                                 <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="120"/>
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Margin="0,0,10,0" Height="110">
+                            <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Margin="0,0,10,0" Height="110" VerticalAlignment="Center">
                                 <Image Source="{Binding FullImagePath}" Stretch="Uniform"/>
                             </Border>
 
-                            <StackPanel Grid.Column="1" TextBlock.Foreground="{Binding CardForeground}">
+                            <StackPanel Grid.Column="1" TextBlock.Foreground="{Binding CardForeground}" Margin="0,0,5,0">
                                 <TextBlock FontWeight="Bold" FontSize="14" TextWrapping="Wrap">
                                     <Run Text="{Binding Categories.CategoryName}"/>
                                     <Run Text=" | "/>
                                     <Run Text="{Binding ProductName}"/>
                                 </TextBlock>
                                 <TextBlock Text="{Binding Description, StringFormat='Описание товара: {0}'}" TextWrapping="Wrap" Margin="0,3"/>
-                                <TextBlock Text="{Binding Manufacturers.ManufacturerName, StringFormat='Производитель: {0}'}"/>
-                                <TextBlock Text="{Binding Suppliers.SupplierName, StringFormat='Поставщик: {0}'}"/>
+                                <TextBlock Text="{Binding Manufacturers.ManufacturerName, StringFormat='Производитель: {0}'}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Suppliers.SupplierName, StringFormat='Поставщик: {0}'}" TextWrapping="Wrap"/>
 
-                                <StackPanel Orientation="Horizontal">
+                                <WrapPanel>
                                     <TextBlock Text="Цена: "/>
                                     <TextBlock Text="{Binding Price, StringFormat='{}{0:N2} руб. '}"
                                                Foreground="Red" TextDecorations="Strikethrough"
                                                Visibility="{Binding HasDiscountVisibility}"/>
                                     <TextBlock Text="{Binding FinalPrice, StringFormat='{}{0:N2} руб.'}" FontWeight="Bold"/>
-                                </StackPanel>
+                                </WrapPanel>
 
-                                <TextBlock Text="{Binding Unit, StringFormat='Единица измерения: {0}'}"/>
-                                <TextBlock Text="{Binding StockQuantity, StringFormat='Количество на складе: {0}'}"/>
+                                <TextBlock Text="{Binding Unit, StringFormat='Единица измерения: {0}'}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding StockQuantity, StringFormat='Количество на складе: {0}'}" TextWrapping="Wrap"/>
                             </StackPanel>
 
-                            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,0" Margin="10,0,0,0" Padding="10,0,0,0">
+                            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,0" Padding="8,0,0,0">
                                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" TextBlock.Foreground="{Binding CardForeground}">
                                     <TextBlock Text="Действующая скидка" TextAlignment="Center" TextWrapping="Wrap"/>
                                     <TextBlock Text="{Binding Discount, StringFormat='{}{0}%'}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
@@ -107,10 +107,10 @@
             </ListBox.ItemTemplate>
         </ListBox>
 
-        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10,5">
-            <Button x:Name="OrdersButton" Content="Заказы" Visibility="Collapsed" Click="OrdersButton_Click" Margin="0,0,10,0"/>
-            <Button x:Name="AddProductButton" Content="Добавить товар" Visibility="Collapsed" Click="AddProductButton_Click" Margin="0,0,10,0"/>
-            <Button x:Name="DeleteProductButton" Content="Удалить товар" Visibility="Collapsed" Click="DeleteProductButton_Click"/>
-        </StackPanel>
+        <WrapPanel Grid.Row="3" HorizontalAlignment="Right" Margin="10,5">
+            <Button x:Name="OrdersButton" Content="Заказы" Visibility="Collapsed" Click="OrdersButton_Click" Margin="0,0,10,5"/>
+            <Button x:Name="AddProductButton" Content="Добавить товар" Visibility="Collapsed" Click="AddProductButton_Click" Margin="0,0,10,5"/>
+            <Button x:Name="DeleteProductButton" Content="Удалить товар" Visibility="Collapsed" Click="DeleteProductButton_Click" Margin="0,0,0,5"/>
+        </WrapPanel>
     </Grid>
 </Window>

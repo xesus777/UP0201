@@ -42,7 +42,8 @@ namespace UP_Bicycle
                 StockTextBox.Text = _product.StockQuantity.ToString();
                 DiscountTextBox.Text = _product.Discount.ToString();
                 DescriptionTextBox.Text = _product.Description;
-                SetImagePreview(_product.FullImagePath);
+                ProductImage.Source = _product.FullImagePath;
+
             }
             else
             {

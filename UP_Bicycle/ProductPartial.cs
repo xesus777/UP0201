@@ -1,27 +1,38 @@
 ﻿using System;
-using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace UP_Bicycle
 {
     public partial class Products
     {
         /// <summary>
-        /// Возвращает полный путь к фото товара в папке Images или к заглушке picture.png.
+        /// Загружает фото товара в память из папки Images (или заглушку picture.png) без блокировки файла на диске.
         /// </summary>
-        public string FullImagePath
+        public ImageSource FullImagePath
         {
             get
             {
                 string baseDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
+                string path = Path.Combine(baseDir, "picture.png");
+
                 if (!string.IsNullOrWhiteSpace(ImagePath))
                 {
-                    string path = Path.Combine(baseDir, ImagePath);
-                    if (File.Exists(path)) return path;
+                    string customPath = Path.Combine(baseDir, ImagePath);
+                    if (File.Exists(customPath)) path = customPath;
                 }
-                return Path.Combine(baseDir, "picture.png");
+
+                if (!File.Exists(path)) return null;
+
+                BitmapImage bitmap = new BitmapImage();
+                bitmap.BeginInit();
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.UriSource = new Uri(path);
+                bitmap.EndInit();
+                bitmap.Freeze();
+                return bitmap;
             }
         }
 

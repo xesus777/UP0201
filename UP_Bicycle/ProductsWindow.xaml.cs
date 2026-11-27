@@ -169,14 +169,19 @@ namespace UP_Bicycle
             Core.Context.Products.Remove(selected);
             Core.Context.SaveChanges();
 
+            LoadProducts();
+
             if (!string.IsNullOrEmpty(oldImg))
             {
-                string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", oldImg);
-                if (File.Exists(path)) File.Delete(path);
+                try
+                {
+                    string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", oldImg);
+                    if (File.Exists(path)) File.Delete(path);
+                }
+                catch { }
             }
-
-            LoadProducts();
         }
+
 
         private void OrdersButton_Click(object sender, RoutedEventArgs e)
         {
