@@ -181,6 +181,7 @@
     <None Include="docs\er-diagram.docx" />
     <None Include="docs\er-diagram.pdf" />
     <None Include="docs\usecase.drawio.pdf" />
+    <None Include="docs\user 12.bak" />
     <None Include="docs\блок-схема.drawio.pdf" />
     <None Include="docs\Тестовые сценарии.docx" />
     <None Include="Model.edmx.diagram">
