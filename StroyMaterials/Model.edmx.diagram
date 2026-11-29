@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="afb2f1792a6c49b8bc7b43364eeb80cd" Name="Diagram1">
+        <EntityTypeShape EntityType="StroyMaterialsDBModel.Categories" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialsDBModel.Manufacturers" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialsDBModel.OrderItems" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialsDBModel.Orders" Width="1.5" PointX="3" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialsDBModel.OrderStatuses" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialsDBModel.PickupPoints" Width="1.5" PointX="0.75" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialsDBModel.Products" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialsDBModel.Roles" Width="1.5" PointX="1.5" PointY="17.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialsDBModel.Suppliers" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialsDBModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroyMaterialsDBModel.Users" Width="1.5" PointX="0.75" PointY="14" IsExpanded="true" />
+        <AssociationConnector Association="StroyMaterialsDBModel.FK__Products__Catego__37A5467C" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialsDBModel.FK__Products__Manufa__36B12243" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialsDBModel.FK__OrderItem__Order__47DBAE45" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialsDBModel.FK__OrderItem__Produ__48CFD27E" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialsDBModel.FK__Orders__PickupPo__4316F928" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialsDBModel.FK__Orders__StatusID__44FF419A" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialsDBModel.FK__Orders__UserID__440B1D61" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialsDBModel.FK__Products__Suppli__35BCFE0A" ManuallyRouted="false" />
+        <AssociationConnector Association="StroyMaterialsDBModel.FK__Users__RoleID__286302EC" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
