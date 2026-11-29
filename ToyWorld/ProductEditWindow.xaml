@@ -32,7 +32,7 @@
             <ComboBox x:Name="CategoryComboBox" DisplayMemberPath="CategoryName" SelectedValuePath="CategoryID" Height="26" Margin="0,2,0,8"/>
 
             <TextBlock Text="Производитель:"/>
-            <TextBox x:Name="ManufacturerTextBox" Height="26" Margin="0,2,0,8"/>
+            <ComboBox x:Name="ManufacturerComboBox" DisplayMemberPath="ManufacturerName" SelectedValuePath="ManufacturerID" Height="26" Margin="0,2,0,8"/>
 
             <TextBlock Text="Поставщик:"/>
             <ComboBox x:Name="SupplierComboBox" DisplayMemberPath="SupplierName" SelectedValuePath="SupplierID" Height="26" Margin="0,2,0,8"/>

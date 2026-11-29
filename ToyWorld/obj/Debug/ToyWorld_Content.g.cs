@@ -8,6 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("db/schema.sql")]
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("images/1.jpg")]
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("images/10.jpg")]
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("images/2.jpg")]

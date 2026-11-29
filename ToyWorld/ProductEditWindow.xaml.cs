@@ -24,6 +24,7 @@ namespace ToyWorld
                 this.Icon = new BitmapImage(new Uri(iconPath));
 
             CategoryComboBox.ItemsSource = Core.Context.Categories.ToList();
+            ManufacturerComboBox.ItemsSource = Core.Context.Manufacturers.ToList();
             SupplierComboBox.ItemsSource = Core.Context.Suppliers.ToList();
 
             if (_product != null)
@@ -34,7 +35,7 @@ namespace ToyWorld
                 ArticleTextBox.Text = _product.Article;
                 NameTextBox.Text = _product.ProductName;
                 CategoryComboBox.SelectedValue = _product.CategoryID;
-                ManufacturerTextBox.Text = _product.Manufacturers?.ManufacturerName;
+                ManufacturerComboBox.SelectedValue = _product.ManufacturerID;
                 SupplierComboBox.SelectedValue = _product.SupplierID;
                 UnitTextBox.Text = _product.Unit;
                 PriceTextBox.Text = _product.Price.ToString("F2");
@@ -99,20 +100,19 @@ namespace ToyWorld
         {
             string article = ArticleTextBox.Text.Trim();
             string name = NameTextBox.Text.Trim();
-            string manufacturerName = ManufacturerTextBox.Text.Trim();
             string unit = UnitTextBox.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(article) || string.IsNullOrWhiteSpace(name) ||
-                string.IsNullOrWhiteSpace(manufacturerName) || string.IsNullOrWhiteSpace(unit) ||
-                CategoryComboBox.SelectedValue == null || SupplierComboBox.SelectedValue == null)
+                string.IsNullOrWhiteSpace(unit) || CategoryComboBox.SelectedValue == null ||
+                ManufacturerComboBox.SelectedValue == null || SupplierComboBox.SelectedValue == null)
             {
                 MessageBox.Show("Заполните все обязательные поля и выберите значения из списков.", "Ошибка валидации", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            if (article.Length > 20 || name.Length > 250 || manufacturerName.Length > 100 || unit.Length > 20)
+            if (article.Length > 20 || name.Length > 250 || unit.Length > 20)
             {
-                MessageBox.Show("Превышена допустимая длина текста в одном из полей.", "Ошибка ввода", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Превышена допустимая длина текста (Артикул — до 20 символов, Наименование — до 250, Ед. изм. — до 20).", "Ошибка ввода", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -141,21 +141,13 @@ namespace ToyWorld
                 return;
             }
 
-            var manufacturer = Core.Context.Manufacturers.FirstOrDefault(m => m.ManufacturerName == manufacturerName);
-            if (manufacturer == null)
-            {
-                manufacturer = new Manufacturers { ManufacturerName = manufacturerName };
-                Core.Context.Manufacturers.Add(manufacturer);
-                Core.Context.SaveChanges();
-            }
-
             Products target = _product ?? new Products();
             if (_product == null) Core.Context.Products.Add(target);
 
             target.Article = article;
             target.ProductName = name;
             target.CategoryID = (int)CategoryComboBox.SelectedValue;
-            target.ManufacturerID = manufacturer.ManufacturerID;
+            target.ManufacturerID = (int)ManufacturerComboBox.SelectedValue;
             target.SupplierID = (int)SupplierComboBox.SelectedValue;
             target.Unit = unit;
             target.Price = price;
