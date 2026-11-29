@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UP_Bicycle"
         mc:Ignorable="d"
+        Style="{StaticResource BaseWindowStyle}"
         Title="Добавление / Редактирование товара" Height="650" Width="800"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
     <ScrollViewer Margin="15">

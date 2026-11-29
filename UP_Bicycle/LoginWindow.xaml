@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UP_Bicycle"
         mc:Ignorable="d"
+        Style="{StaticResource BaseWindowStyle}"
         WindowStartupLocation="CenterScreen"
         Title="ООО «ВелосипедДрайв» - Авторизация" Height="550" Width="900">
     <Grid Margin="20">
