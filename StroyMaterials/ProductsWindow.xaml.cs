@@ -28,7 +28,7 @@ namespace StroyMaterials
         {
             string imagesDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
             string logoPath = Path.Combine(imagesDir, "icon.png");
-            string iconPath = Path.Combine(imagesDir, "icon.ico");
+            string iconPath = Path.Combine(imagesDir, "icon.ico"); 
 
             if (File.Exists(logoPath))
                 LogoImage.Source = new BitmapImage(new Uri(logoPath));
