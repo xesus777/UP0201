@@ -103,17 +103,34 @@ namespace StroyMaterials
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(ArticleTextBox.Text) || string.IsNullOrWhiteSpace(NameTextBox.Text) ||
-                string.IsNullOrWhiteSpace(UnitTextBox.Text) || CategoryComboBox.SelectedValue == null ||
+            string article = ArticleTextBox.Text.Trim();
+            string name = NameTextBox.Text.Trim();
+            string unit = UnitTextBox.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(article) || string.IsNullOrWhiteSpace(name) ||
+                string.IsNullOrWhiteSpace(unit) || CategoryComboBox.SelectedValue == null ||
                 ManufacturerComboBox.SelectedValue == null || SupplierComboBox.SelectedValue == null)
             {
                 MessageBox.Show("Заполните все обязательные поля и выберите значения из списков.", "Ошибка валидации", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            if (!decimal.TryParse(PriceTextBox.Text.Replace('.', ','), out decimal price) || price < 0)
+            if (article.Length > 20 || name.Length > 150 || unit.Length > 20)
             {
-                MessageBox.Show("Цена должна быть неотрицательным числом.", "Ошибка ввода", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Превышена допустимая длина текста (Артикул — до 20 символов, Наименование — до 150, Ед. изм. — до 20).", "Ошибка ввода", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            int currentId = _product?.ProductID ?? 0;
+            if (Core.Context.Products.Any(p => p.Article == article && p.ProductID != currentId))
+            {
+                MessageBox.Show("Товар с таким артикулом уже существует в базе данных.", "Ошибка валидации", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (!decimal.TryParse(PriceTextBox.Text.Replace('.', ','), out decimal price) || price < 0 || price > 99999999.99m)
+            {
+                MessageBox.Show("Цена должна быть числом от 0 до 99 999 999,99 руб.", "Ошибка ввода", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -132,12 +149,12 @@ namespace StroyMaterials
             Products target = _product ?? new Products();
             if (_product == null) Core.Context.Products.Add(target);
 
-            target.Article = ArticleTextBox.Text.Trim();
-            target.ProductName = NameTextBox.Text.Trim();
+            target.Article = article;
+            target.ProductName = name;
             target.CategoryID = (int)CategoryComboBox.SelectedValue;
             target.ManufacturerID = (int)ManufacturerComboBox.SelectedValue;
             target.SupplierID = (int)SupplierComboBox.SelectedValue;
-            target.Unit = UnitTextBox.Text.Trim();
+            target.Unit = unit;
             target.Price = price;
             target.StockQuantity = stock;
             target.Discount = discount;
